@@ -1,0 +1,102 @@
+.form {
+  background: hsl(var(--color-bg-card));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+  box-shadow: var(--shadow-xl);
+  margin-bottom: var(--spacing-2xl);
+}
+
+.heading {
+  color: hsl(var(--color-primary));
+  margin-bottom: var(--spacing-lg);
+  font-size: 1.5rem;
+}
+
+.formGroup {
+  margin-bottom: var(--spacing-lg);
+}
+
+.label {
+  display: block;
+  color: hsl(var(--color-text));
+  font-weight: 500;
+  margin-bottom: var(--spacing-sm);
+  font-size: 0.95rem;
+}
+
+.textarea {
+  width: 100%;
+  padding: var(--spacing-md);
+  background: hsl(var(--color-bg));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  color: hsl(var(--color-text));
+  font-size: 1rem;
+  line-height: 1.5;
+  resize: vertical;
+  transition: all var(--transition-base);
+}
+
+.textarea:focus {
+  outline: none;
+  border-color: hsl(var(--color-primary));
+  box-shadow: 0 0 0 3px hsla(var(--color-primary), 0.1);
+}
+
+.textarea:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.textarea::placeholder {
+  color: hsl(var(--color-text-muted));
+}
+
+.charCount {
+  display: block;
+  margin-top: var(--spacing-sm);
+  font-size: 0.85rem;
+  color: hsl(var(--color-text-muted));
+  text-align: right;
+}
+
+.error {
+  padding: var(--spacing-md);
+  background: hsla(var(--color-error), 0.1);
+  border: 1px solid hsla(var(--color-error), 0.3);
+  border-radius: var(--radius-md);
+  color: hsl(var(--color-error));
+  margin-bottom: var(--spacing-md);
+  font-size: 0.9rem;
+}
+
+.submitButton {
+  width: 100%;
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: linear-gradient(135deg,
+      hsl(var(--color-primary)),
+      hsl(var(--color-secondary)));
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.submitButton:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.submitButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.submitButton:active:not(:disabled) {
+  transform: translateY(0);
+}
