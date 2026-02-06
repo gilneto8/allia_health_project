@@ -1,53 +1,7 @@
-'use client';
-
-import { useState, useEffect } from 'react';
-import PatientForm from '@/components/PatientForm';
-import PatientsList from '@/components/PatientsList';
+import Link from 'next/link';
 import styles from './page.module.css';
 
-interface Patient {
-  id: string;
-  name: string;
-  date_of_birth: string;
-  created_at: string;
-  updated_at: string;
-}
-
 export default function Home() {
-  const [patients, setPatients] = useState<Patient[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    fetchPatients();
-  }, []);
-
-  const fetchPatients = async () => {
-    setLoading(true);
-    setError(null);
-
-    try {
-      const response = await fetch('/api/patients');
-
-      if (!response.ok) {
-        const data = await response.json();
-        throw new Error(data.error || 'Failed to fetch patients');
-      }
-
-      const data = await response.json();
-      setPatients(data.data);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'An error occurred');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handlePatientCreated = () => {
-    // Refresh the patients list after creating a new patient
-    fetchPatients();
-  };
-
   return (
     <div className={styles.container}>
       <main className={styles.main}>
@@ -58,18 +12,21 @@ export default function Home() {
           </p>
         </header>
 
-        <PatientForm onPatientCreated={handlePatientCreated} />
+        <div className={styles.quickstart}>
+          <h2>Quick Start</h2>
+          <p>Navigate to a patient's notes page by entering their patient ID in the URL:</p>
+          <code className={styles.code}>/patients/[patientId]/notes</code>
 
-        {error && (
-          <div className={styles.error}>
-            <p>{error}</p>
-            <button onClick={fetchPatients} className={styles.retryButton}>
-              Retry
-            </button>
+          <h3>Example Patients</h3>
+          <div className={styles.links}>
+            <Link href="/patients/patient123/notes" className={styles.link}>
+              Patient 123 Notes →
+            </Link>
+            <Link href="/patients/patient456/notes" className={styles.link}>
+              Patient 456 Notes →
+            </Link>
           </div>
-        )}
-
-        <PatientsList patients={patients} loading={loading} onUpdate={fetchPatients} />
+        </div>
       </main>
     </div>
   );

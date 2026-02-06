@@ -1,8 +1,8 @@
 import { NextRequest } from 'next/server';
 import { ZodError } from 'zod';
-import { createNoteSchema } from '@/lib/validation/noteSchemas';
 import { NoteService } from '@/lib/services/noteService';
 import { noteRepository } from '@/lib/db/repositories/noteRepository';
+import { createNoteSchema } from '@/lib/validation/noteSchemas';
 import {
   successResponse,
   errorResponse,
@@ -18,9 +18,7 @@ const noteService = new NoteService(noteRepository);
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-
     const validatedData = createNoteSchema.parse(body);
-
     const note = await noteService.createNote(validatedData);
 
     return successResponse(note, 201);

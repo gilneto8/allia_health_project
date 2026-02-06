@@ -37,53 +37,6 @@ export class NoteRepository {
 
     return result.rows;
   }
-
-  /**
-   * Get a single note by ID
-   */
-  async getNoteById(id: string): Promise<Note | null> {
-    const result = await query<Note>(
-      `SELECT id, patient_id, content, created_at
-       FROM notes
-       WHERE id = $1`,
-      [id]
-    );
-
-    return result.rows[0] || null;
-  }
-
-  /**
-   * Update a note's content
-   */
-  async updateNote(id: string, content: string): Promise<Note> {
-    const result = await query<Note>(
-      `UPDATE notes
-       SET content = $1
-       WHERE id = $2
-       RETURNING id, patient_id, content, created_at`,
-      [content, id]
-    );
-
-    if (result.rows.length === 0) {
-      throw new Error('Note not found');
-    }
-
-    return result.rows[0];
-  }
-
-  /**
-   * Delete a note
-   */
-  async deleteNote(id: string): Promise<void> {
-    const result = await query(
-      `DELETE FROM notes WHERE id = $1`,
-      [id]
-    );
-
-    if (result.rowCount === 0) {
-      throw new Error('Note not found');
-    }
-  }
 }
 
 // Export a singleton instance

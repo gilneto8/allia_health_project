@@ -36,12 +36,12 @@ export default function NoteForm({ patientId, onNoteCreated }: NoteFormProps) {
         }),
       });
 
+      const data = await response.json();
+
       if (!response.ok) {
-        const data = await response.json();
         throw new Error(data.error || 'Failed to create note');
       }
 
-      // Success - clear form and notify parent
       setContent('');
       onNoteCreated();
     } catch (err) {
@@ -53,7 +53,7 @@ export default function NoteForm({ patientId, onNoteCreated }: NoteFormProps) {
 
   return (
     <form onSubmit={handleSubmit} className={styles.form}>
-      <h2 className={styles.heading}>Add New Note</h2>
+      <h2 className={styles.heading}>Create Note</h2>
 
       <div className={styles.formGroup}>
         <label htmlFor="content" className={styles.label}>
@@ -64,14 +64,14 @@ export default function NoteForm({ patientId, onNoteCreated }: NoteFormProps) {
           value={content}
           onChange={(e) => setContent(e.target.value)}
           className={styles.textarea}
-          rows={6}
           placeholder="Enter patient note details..."
           disabled={loading}
+          rows={5}
           maxLength={5000}
         />
-        <span className={styles.charCount}>
+        <div className={styles.charCount}>
           {content.length} / 5000 characters
-        </span>
+        </div>
       </div>
 
       {error && <div className={styles.error}>{error}</div>}

@@ -1,6 +1,6 @@
 import { Note } from '../domain/note';
 import { NoteRepository } from '../db/repositories/noteRepository';
-import { CreateNoteInput } from '../domain/note';
+import { CreateNoteInput } from '../validation/noteSchemas';
 
 /**
  * Business logic layer for note operations
@@ -34,31 +34,6 @@ export class NoteService {
     } catch (error) {
       console.error('Error fetching notes:', error);
       throw new Error('Failed to fetch notes');
-    }
-  }
-
-  /**
-   * Update a note's content
-   */
-  async updateNote(noteId: string, content: string): Promise<Note> {
-    try {
-      const note = await this.noteRepository.updateNote(noteId, content);
-      return note;
-    } catch (error) {
-      console.error('Error updating note:', error);
-      throw error;
-    }
-  }
-
-  /**
-   * Delete a note
-   */
-  async deleteNote(noteId: string): Promise<void> {
-    try {
-      await this.noteRepository.deleteNote(noteId);
-    } catch (error) {
-      console.error('Error deleting note:', error);
-      throw error;
     }
   }
 }
