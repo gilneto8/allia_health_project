@@ -1,44 +1,17 @@
 # Patient Notes System
 
-A full-stack application for managing patient medical notes. Built with Next.js 16, TypeScript, and PostgreSQL.
-
-## Features
-
-- CRUD patients
-- CRUD notes
-
-## Tech Stack
-
-- **Frontend**: Next.js 16, React 19, TypeScript
-- **Backend**: Next.js API Routes
-- **Database**: PostgreSQL 16 (Docker)
-- **Validation**: Zod
-- **Styling**: CSS Modules
-- **Containerization**: Docker + Docker Compose
-
-## Prerequisites
-
-- [Docker](https://www.docker.com/get-started) (v20.10+)
-- [Docker Compose](https://docs.docker.com/compose/install/) (v2.0+)
+A full-stack application for managing patient medical notes. 
 
 ## Quick Start
 
 1. **Clone the repository**
    ```bash
-   cd /home/gil/Documents/Projects/4_ARCHIVE/allia_health_project
+   > git clone git@github.com:gilneto8/allia_health_project.git
+   > cp .env.example .env.local
+   > docker-compose up --build
    ```
 
-2. **Create environment file**
-   ```bash
-   cp .env.example .env.local
-   ```
-
-3. **Start the application**
-   ```bash
-   docker-compose up --build
-   ```
-
-4. **Access the application**
+2. **Access the application**
    - Open your browser to [http://localhost:3000](http://localhost:3000)
 
 ## Architecture
@@ -56,6 +29,7 @@ This application follows **Clean Architecture** principles:
 - Testable business logic
 - Easy to swap implementations (e.g., change database)
 - Type safety throughout the stack
+- Tests for some of the utilities
 
 ## Environment Variables
 
@@ -76,6 +50,7 @@ This application follows **Clean Architecture** principles:
 - Encrypt sensitive patient data at rest
 
 ### Features
+- **Delete and update notes**: Full CRUD operations for notes (and patients)
 - **Search**: Full-text search across note content
 - **Filtering**: Filter by date range, note type
 - **Pagination**: Handle large volumes of notes efficiently
